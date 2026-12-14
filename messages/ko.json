@@ -24,6 +24,7 @@
     "notifications": "알림",
     "contacts": "연락처",
     "pipelines": "파이프라인",
+    "properties": "Properties",
     "broadcasts": "브로드캐스트",
     "automations": "자동화",
     "flows": "플로우",
@@ -41,7 +42,10 @@
     "defaultAvatar": "아바타",
     "menuProfile": "프로필",
     "menuSettings": "설정",
-    "menuSignOut": "로그아웃"
+    "menuSignOut": "로그아웃",
+    "viewings": "Viewings",
+    "followUps": "후속 조치",
+    "analytics": "분석"
   },
   "Header": {
     "dashboard": "대시보드",
@@ -49,6 +53,7 @@
     "notifications": "알림",
     "contacts": "연락처",
     "pipelines": "파이프라인",
+    "properties": "Properties",
     "broadcasts": "브로드캐스트",
     "automations": "자동화",
     "settings": "설정",
@@ -58,7 +63,10 @@
     "defaultAvatar": "아바타",
     "menuProfile": "프로필",
     "menuSettings": "설정",
-    "menuSignOut": "로그아웃"
+    "menuSignOut": "로그아웃",
+    "viewings": "Viewings",
+    "followUps": "후속 조치",
+    "analytics": "분석"
   },
   "ModeToggle": {
     "switchMode": "{mode} 모드로 전환"
@@ -909,6 +917,150 @@
       "lostThisMonth": "이번 달 실패",
       "lostThisMonthTooltip": "이번 달 1일 이후 실패로 표시된 딜입니다.",
       "howCalculated": "{label} 계산 방법"
+    }
+  },
+  "Properties": {
+    "title": "Properties",
+    "subtitle": "Manage listings, availability, and photos.",
+    "addProperty": "Add property",
+    "searchPlaceholder": "Search title, address, area…",
+    "filters": {
+      "listingType": "Listing",
+      "propertyType": "Type",
+      "status": "Status",
+      "area": "Area",
+      "areaPlaceholder": "e.g. Kilimani",
+      "minPrice": "Min price",
+      "maxPrice": "Max price",
+      "bedrooms": "Min beds",
+      "sort": "Sort",
+      "newest": "Newest",
+      "priceAsc": "Price: low to high",
+      "priceDesc": "Price: high to low",
+      "all": "All",
+      "search": "Search",
+      "clear": "Clear filters"
+    },
+    "listingType": {
+      "rent": "For rent",
+      "sale": "For sale"
+    },
+    "propertyType": {
+      "apartment": "Apartment",
+      "house": "House",
+      "land": "Land",
+      "commercial": "Commercial"
+    },
+    "status": {
+      "draft": "Draft",
+      "available": "Available",
+      "reserved": "Reserved",
+      "sold": "Sold",
+      "rented": "Rented",
+      "off_market": "Off market"
+    },
+    "card": {
+      "beds": "{count} beds",
+      "baths": "{count} baths",
+      "sqm": "{size} m²",
+      "priceOnRequest": "Price on request",
+      "perMonth": "/mo",
+      "noImage": "No photo",
+      "view": "View"
+    },
+    "list": {
+      "emptyTitle": "No properties yet",
+      "emptyDesc": "Add your first listing to start matching it to leads.",
+      "noMatches": "No properties match these filters.",
+      "showing": "{count, plural, =1 {1 property} other {# properties}}",
+      "prev": "Previous",
+      "next": "Next",
+      "pageOf": "Page {page} of {pages}"
+    },
+    "fields": {
+      "title": "Title",
+      "description": "Description",
+      "listingType": "Listing type",
+      "propertyType": "Property type",
+      "status": "Status",
+      "price": "Price",
+      "currency": "Currency",
+      "serviceCharge": "Service charge",
+      "deposit": "Deposit",
+      "bedrooms": "Bedrooms",
+      "bathrooms": "Bathrooms",
+      "sizeSqm": "Size (m²)",
+      "area": "Area / neighbourhood",
+      "address": "Address",
+      "latitude": "Latitude",
+      "longitude": "Longitude",
+      "features": "Features",
+      "featuresHint": "Comma-separated, e.g. parking, borehole, gym",
+      "availableFrom": "Available from",
+      "assignedAgent": "Assigned agent",
+      "ownerContact": "Owner contact",
+      "none": "None"
+    },
+    "form": {
+      "newTitle": "New property",
+      "editTitle": "Edit property",
+      "create": "Create property",
+      "save": "Save changes",
+      "saving": "Saving…",
+      "cancel": "Cancel",
+      "back": "Back to properties",
+      "delete": "Delete property",
+      "deleteTitle": "Delete this property?",
+      "deleteDesc": "This removes the listing and its photos. This cannot be undone.",
+      "deleting": "Deleting…",
+      "createdTitle": "Property created",
+      "createdDesc": "Add photos and complete the details.",
+      "savedTitle": "Property saved",
+      "deletedTitle": "Property deleted",
+      "required": "Title, listing type, and property type are required.",
+      "priceHint": "Leave blank for price on request.",
+      "readOnly": "Your role can't change properties."
+    },
+    "detail": {
+      "overview": "Overview",
+      "specs": "Details",
+      "description": "Description",
+      "features": "Features",
+      "noDescription": "No description yet.",
+      "noFeatures": "No features listed.",
+      "assignedAgent": "Assigned agent",
+      "owner": "Owner contact",
+      "listed": "Listed {date}",
+      "updated": "Updated {date}",
+      "edit": "Edit",
+      "back": "Back",
+      "availability": "Availability",
+      "notSet": "Not set"
+    },
+    "media": {
+      "title": "Photos & media",
+      "upload": "Upload media",
+      "uploading": "Uploading…",
+      "empty": "No media yet. Upload a photo to make this listing stand out.",
+      "remove": "Remove",
+      "moveUp": "Move up",
+      "moveDown": "Move down",
+      "alt": "Alt text",
+      "image": "Photo",
+      "video": "Video",
+      "document": "Document",
+      "uploaded": "Media uploaded",
+      "removed": "Media removed",
+      "tooLarge": "{name} is larger than {max} MB",
+      "unsupported": "{name} is not a supported file type"
+    },
+    "toast": {
+      "createFailed": "Could not create property",
+      "saveFailed": "Could not save property",
+      "deleteFailed": "Could not delete property",
+      "loadFailed": "Could not load properties",
+      "uploadFailed": "Could not upload media",
+      "removeFailed": "Could not remove media"
     }
   },
   "Broadcasts": {
@@ -2211,7 +2363,7 @@
     },
     "aiConfig": {
       "title": "에이전트 설정",
-      "description": "OpenAI, Anthropic 또는 OpenAI 호환 API 키를 직접 사용하세요. wacrm은 입력한 키로 제공업체를 직접 호출하므로 좌석당 AI 요금이 없으며 데이터는 그대로 유지됩니다. 받은 키는 받은편지함 AI 초안, 자동 응답 봇, Playground에 사용됩니다.",
+      "description": "OpenAI, Anthropic, DeepSeek 또는 OpenAI 호환 API 키를 직접 사용하세요. wacrm은 입력한 키로 제공업체를 직접 호출하므로 좌석당 AI 요금이 없으며 데이터는 그대로 유지됩니다. 받은 키는 받은편지함 AI 초안, 자동 응답 봇, Playground에 사용됩니다.",
       "adminOnlyConfig": "관리자와 소유자만 AI 설정을 변경할 수 있습니다.",
       "loadFailed": "AI 설정을 불러오지 못했습니다",
       "providerAndKey": "공급자 & 키",
@@ -2407,7 +2559,11 @@
     "retry": "다시 시도",
     "emptyTitle": "아직 알림이 없습니다",
     "emptyDesc": "누군가 대화를 배정하면 여기에 알림이 표시됩니다.",
-    "unread": "읽지 않음"
+    "unread": "읽지 않음",
+    "viewingRequestedTitle": "New viewing request",
+    "viewingConfirmedTitle": "Viewing confirmed",
+    "viewingRescheduledTitle": "Viewing rescheduled",
+    "viewingCancelledTitle": "Viewing cancelled"
   },
   "Agents": {
     "title": "AI 에이전트",
@@ -2488,7 +2644,10 @@
       "createFlows": "플로우를 만들",
       "createPipelines": "파이프라인을 만들",
       "createDeals": "거래를 만들",
-      "sendMessages": "메시지를 보낼"
+      "sendMessages": "메시지를 보낼",
+      "createProperties": "create properties",
+      "editProperties": "edit properties",
+      "deleteProperties": "delete properties"
     }
   },
   "Presence": {
@@ -2895,7 +3054,7 @@
       "pausedRequired": "paused(불리언)는 필수입니다",
       "updateConversationFailed": "대화를 업데이트하지 못했습니다",
       "loadConfigFailed": "AI 설정을 불러오지 못했습니다",
-      "providerInvalid": "제공자는 \"openai\", \"anthropic\" 또는 \"openai_compatible\"이어야 합니다",
+      "providerInvalid": "제공자는 \"openai\", \"anthropic\", \"openai_compatible\" 또는 \"deepseek\"이어야 합니다",
       "baseUrlRequired": "openai_compatible에는 base_url이 필수입니다",
       "baseUrlInvalid": "base_url은 올바른 http(s) URL이어야 합니다",
       "modelRequired": "모델은 필수입니다",
@@ -3035,6 +3194,122 @@
       "submitFailed": "템플릿을 제출하지 못했습니다.",
       "metaApiStatus": "Meta API 오류: {status}",
       "syncFailed": "템플릿을 동기화하지 못했습니다"
+    },
+    "properties": {
+      "invalidJson": "Invalid JSON body",
+      "notFound": "Property not found",
+      "required": "{field} is required",
+      "tooLong": "{field} must be at most {max} characters",
+      "invalidString": "{field} must be text",
+      "invalidNumber": "{field} must be a number",
+      "invalidInteger": "{field} must be a whole number",
+      "belowMin": "{field} must be at least {min}",
+      "aboveMax": "{field} must be at most {max}",
+      "invalidUuid": "{field} is invalid",
+      "invalidDate": "{field} must be a valid date (YYYY-MM-DD)",
+      "invalidFeatures": "Features must be a list of text values",
+      "featureTooLong": "Each feature must be at most {max} characters",
+      "tooManyFeatures": "At most {max} features are allowed",
+      "invalidCurrency": "Currency must be a 3-letter code",
+      "invalidListingType": "Listing type must be rent or sale",
+      "invalidPropertyType": "Property type is invalid",
+      "invalidStatus": "Status is invalid",
+      "invalidMediaKind": "Media kind is invalid",
+      "invalidPosition": "Position must be a whole number",
+      "invalidStoragePath": "Media path is not valid for this property",
+      "fields": {
+        "title": "Title",
+        "description": "Description",
+        "price": "Price",
+        "service_charge": "Service charge",
+        "deposit": "Deposit",
+        "bedrooms": "Bedrooms",
+        "bathrooms": "Bathrooms",
+        "size_sqm": "Size",
+        "area": "Area",
+        "address": "Address",
+        "latitude": "Latitude",
+        "longitude": "Longitude",
+        "available_from": "Available from",
+        "assigned_agent_id": "Assigned agent",
+        "owner_contact_id": "Owner contact",
+        "alt_text": "Alt text",
+        "position": "Position"
+      }
     }
+  },
+  "Viewings": {
+    "title": "매물 방문 예약",
+    "subtitle": "WhatsApp과 팀에서 들어온 방문 요청 및 예약을 관리합니다.",
+    "refresh": "새로고침",
+    "searchPlaceholder": "매물, 고객, 담당자 검색...",
+    "filterStatus": "상태 필터",
+    "allStatuses": "모든 상태",
+    "loadFailed": "방문 예약을 불러오지 못했습니다",
+    "actionFailed": "작업 실패",
+    "actionSuccess": "방문 예약이 업데이트되었습니다",
+    "emptyTitle": "방문 예약이 없습니다",
+    "emptyDesc": "고객이 매물 방문을 요청하면 여기에 표시됩니다.",
+    "details": "상세",
+    "detailsTitle": "방문 예약 상세",
+    "detailsDesc": "이 예약을 검토하고 관리하세요.",
+    "unknownProperty": "알 수 없는 매물",
+    "unknownCustomer": "알 수 없는 고객",
+    "unassigned": "미배정",
+    "notes": "메모",
+    "newDateTime": "새 날짜 및 시간",
+    "saveReschedule": "일정 변경 저장",
+    "cancelAction": "취소",
+    "stats": {
+      "upcoming": "예정",
+      "pending": "대기 요청",
+      "confirmed": "확정",
+      "completed": "완료"
+    },
+    "table": {
+      "when": "날짜 및 시간",
+      "property": "매물",
+      "customer": "고객",
+      "agent": "담당자",
+      "status": "상태",
+      "actions": "작업"
+    },
+    "status": {
+      "requested": "요청됨",
+      "confirmed": "확정됨",
+      "rescheduled": "일정 변경됨",
+      "completed": "완료됨",
+      "cancelled": "취소됨",
+      "no_show": "노쇼"
+    },
+    "actions": {
+      "confirm": "확정",
+      "reschedule": "일정 변경",
+      "complete": "완료",
+      "noShow": "노쇼",
+      "cancel": "취소",
+      "assign": "배정"
+    },
+    "assignAgent": "담당자 배정"
+  },
+  "FollowUps": {
+    "title": "후속 조치 및 육성",
+    "subtitle": "리드 후속 조치, 저장된 검색 및 매물 알림을 관리합니다.",
+    "refresh": "새로고침",
+    "create": "후속 조치 만들기",
+    "empty": "후속 조치가 없습니다.",
+    "savedSearches": "저장된 검색",
+    "noSavedSearches": "저장된 검색이 없습니다.",
+    "status": "Status",
+    "kind": "Kind",
+    "due": "Due",
+    "contact": "Contact",
+    "property": "Property",
+    "actions": "Actions",
+    "overdue": "기한 초과",
+    "pending": "대기 중",
+    "sent": "전송됨",
+    "settings": "설정",
+    "save": "저장"
   }
 }

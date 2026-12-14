@@ -6,7 +6,25 @@
 // whether the account is on OpenAI or Anthropic.
 // ============================================================
 
-export type AiProvider = 'openai' | 'anthropic' | 'openai_compatible'
+/** Every provider the app can talk to. `openai_compatible` is the
+ *  bring-your-own-endpoint escape hatch; `deepseek` is a first-class
+ *  provider using DeepSeek's OpenAI-compatible Chat Completions API. */
+export const AI_PROVIDERS = [
+  'openai',
+  'anthropic',
+  'openai_compatible',
+  'deepseek',
+] as const
+
+export type AiProvider = (typeof AI_PROVIDERS)[number]
+
+/** Runtime guard for untrusted request bodies / DB rows. */
+export function isAiProvider(value: unknown): value is AiProvider {
+  return (
+    typeof value === 'string' &&
+    (AI_PROVIDERS as readonly string[]).includes(value)
+  )
+}
 
 /**
  * Account AI setup, decrypted and ready to use. Produced by
@@ -39,6 +57,26 @@ export interface ChatMessage {
   content: string
 }
 
+/** JSON-schema tool definition exposed to the model (OpenAI-compatible shape). */
+export interface AiToolDefinition {
+  name: string
+  description: string
+  parameters: Record<string, unknown>
+}
+
+/** A tool call requested by the model. `arguments` is a JSON string. */
+export interface AiToolCall {
+  id: string
+  name: string
+  arguments: string
+}
+
+/** Message shapes used by the agent tool-calling loop. */
+export type AgentMessage =
+  | { role: 'user' | 'assistant'; content: string }
+  | { role: 'assistant'; content: string | null; tool_calls: AiToolCall[] }
+  | { role: 'tool'; tool_call_id: string; name: string; content: string }
+
 /**
  * Token counts for one provider call, normalized across OpenAI
  * (`prompt`/`completion`) and Anthropic (`input`/`output`). Null when
@@ -54,6 +92,8 @@ export interface AiUsage {
 export interface ProviderResult {
   text: string
   usage: AiUsage | null
+  /** Tool calls requested by the model (when tools were provided). */
+  toolCalls?: AiToolCall[]
 }
 
 /** Outcome of a generation call. */
@@ -64,6 +104,8 @@ export interface GenerateResult {
   handoff: boolean
   /** Provider token usage for this call, or null when unavailable. */
   usage: AiUsage | null
+  /** Tool calls requested by the model (agent loop handles these). */
+  toolCalls?: AiToolCall[]
 }
 
 /**

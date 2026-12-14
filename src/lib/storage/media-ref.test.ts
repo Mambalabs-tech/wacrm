@@ -13,6 +13,7 @@ function stable(url: string | null): string | null {
 
 const ACCOUNT = "11111111-2222-3333-4444-555555555555";
 const USER = "aaaaaaaa-bbbb-cccc-dddd-eeeeeeeeeeee";
+const PROPERTY = "99999999-8888-7777-6666-555555555555";
 
 describe("parseMediaObject", () => {
   it("resolves a chat-media object to its account", () => {
@@ -103,6 +104,34 @@ describe("legacy URL rewriting", () => {
   it("round-trips through mediaProxyUrl", () => {
     const url = mediaProxyUrl("flow-media", `account-${ACCOUNT}/1-file name.png`);
     expect(url).toBe(`/api/media/flow-media/account-${ACCOUNT}/1-file%20name.png`);
+    expect(stable(url)).toBe(url);
+  });
+});
+
+describe("property media", () => {
+  it("resolves a property-media object to its account", () => {
+    expect(
+      parseMediaObject("property-media", [
+        `account-${ACCOUNT}`,
+        PROPERTY,
+        "1-photo.jpg",
+      ]),
+    ).toEqual({
+      bucket: "property-media",
+      path: `account-${ACCOUNT}/${PROPERTY}/1-photo.jpg`,
+      owner: { kind: "account", id: ACCOUNT },
+    });
+  });
+
+  it("rejects a user-scoped folder in property-media", () => {
+    expect(parseMediaObject("property-media", [USER, "photo.jpg"])).toBeNull();
+  });
+
+  it("builds a proxy URL that round-trips", () => {
+    const url = mediaProxyUrl("property-media", `account-${ACCOUNT}/${PROPERTY}/1-photo.jpg`);
+    expect(url).toBe(
+      `/api/media/property-media/account-${ACCOUNT}/${PROPERTY}/1-photo.jpg`,
+    );
     expect(stable(url)).toBe(url);
   });
 });

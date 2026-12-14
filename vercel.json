@@ -1,0 +1,7 @@
+{
+  "crons": [
+    { "path": "/api/automations/cron", "schedule": "*/5 * * * *" },
+    { "path": "/api/viewings/cron", "schedule": "*/5 * * * *" },
+    { "path": "/api/nurturing/cron", "schedule": "*/15 * * * *" }
+  ]
+}

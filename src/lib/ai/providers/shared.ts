@@ -1,4 +1,4 @@
-import { AiError, type AiUsage, type ChatMessage } from '../types'
+import { AiError, type AgentMessage, type AiToolDefinition, type AiUsage, type ChatMessage } from '../types'
 import { getT } from '@/lib/i18n/translate'
 
 const t = getT('LibErrors')
@@ -11,10 +11,15 @@ export interface ProviderArgs {
   apiKey: string
   model: string
   systemPrompt: string
-  messages: ChatMessage[]
+  messages: Array<ChatMessage | AgentMessage>
   timeoutMs: number
   /** Custom OpenAI-compatible base URL; omitted for native providers. */
   baseUrl?: string | null
+  /** Ask the provider for a structured JSON object (JSON mode). Only
+   *  honored by adapters that support it. */
+  responseFormat?: 'json'
+  /** Tool definitions for function/tool calling (agent loop). */
+  tools?: AiToolDefinition[]
 }
 
 /**
@@ -96,19 +101,32 @@ export async function providerHttpError(
 }
 
 /**
- * Collapse consecutive same-role turns into one (joined with blank
- * lines). Anthropic requires strictly alternating roles; merging is
+ * Collapse consecutive same-role plain-text turns into one (joined with
+ * blank lines). Anthropic requires strictly alternating roles; merging is
  * also harmless for OpenAI and keeps the transcript compact.
+ *
+ * Tool-call / tool-result messages are never merged (they have structural
+ * meaning).
  */
-export function mergeConsecutive(messages: ChatMessage[]): ChatMessage[] {
-  const out: ChatMessage[] = []
+export function mergeConsecutive<T extends { role: string; content?: unknown; tool_calls?: unknown; tool_call_id?: unknown }>(messages: T[]): T[] {
+  const out: T[] = []
   for (const m of messages) {
-    const last = out[out.length - 1]
-    if (last && last.role === m.role) {
-      last.content = `${last.content}\n\n${m.content}`
+    const last = out[out.length - 1] as any
+    const mAny = m as any
+    const canMerge =
+      last &&
+      last.role === mAny.role &&
+      !last.tool_calls &&
+      !mAny.tool_calls &&
+      !last.tool_call_id &&
+      !mAny.tool_call_id &&
+      typeof last.content === 'string' &&
+      typeof mAny.content === 'string'
+    if (canMerge) {
+      last.content = `${last.content}\n\n${mAny.content}`
     } else {
-      out.push({ role: m.role, content: m.content })
+      out.push({ ...mAny })
     }
   }
-  return out
+  return out as T[]
 }

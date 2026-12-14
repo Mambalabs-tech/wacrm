@@ -93,10 +93,16 @@ export interface UploadAccountMediaResult {
  *
  * Size validation is the caller's responsibility (limits can differ per
  * feature); `MEDIA_MAX_BYTES` is exported for the common case.
+ *
+ * `options.subfolder` nests the object one level below the account
+ * folder. Property media uses this to keep every object under its
+ * property: `account-<id>/<property_id>/…`, which the DB trigger and
+ * media API both require.
  */
 export async function uploadAccountMedia(
   bucket: MediaBucket,
   file: File,
+  options: { subfolder?: string } = {},
 ): Promise<UploadAccountMediaResult> {
   const supabase = createClient();
 
@@ -120,7 +126,12 @@ export async function uploadAccountMedia(
     throw new Error(t("upload.accountUnresolved"));
   }
 
-  const path = buildMediaPath(profile.account_id as string, file.name);
+  const path = buildMediaPath(
+    profile.account_id as string,
+    file.name,
+    Date.now(),
+    options.subfolder,
+  );
   const { error: upErr } = await supabase.storage.from(bucket).upload(path, file, {
     cacheControl: "3600",
     upsert: false,

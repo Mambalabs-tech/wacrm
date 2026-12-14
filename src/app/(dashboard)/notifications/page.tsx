@@ -15,10 +15,13 @@ import { useLocale, useTranslations } from "next-intl";
 import { getDateLocale } from "@/i18n/date-locale";
 import { notificationText } from "@/lib/notifications/notification-text";
 
-// Icon per notification type. Only one type exists today
-// (conversation_assigned) but this keeps future types a one-line add.
+// Icon per notification type.
 const TYPE_ICON: Record<Notification["type"], typeof Bell> = {
   conversation_assigned: UserPlus,
+  viewing_requested: Bell,
+  viewing_confirmed: Bell,
+  viewing_rescheduled: Bell,
+  viewing_cancelled: Bell,
 };
 
 export default function NotificationsPage() {

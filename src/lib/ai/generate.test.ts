@@ -200,6 +200,55 @@ describe('generateReply — Anthropic', () => {
 })
 
 
+describe('generateReply — DeepSeek', () => {
+  it('dispatches to the official endpoint with the configured key and model', async () => {
+    const fetchMock = vi.fn().mockResolvedValue(
+      okResponse({
+        choices: [{ message: { content: 'Hi from DeepSeek' } }],
+        usage: { prompt_tokens: 7, completion_tokens: 3, total_tokens: 10 },
+      }),
+    )
+    vi.stubGlobal('fetch', fetchMock)
+
+    const res = await generateReply({
+      config: config({
+        provider: 'deepseek',
+        model: 'deepseek-flash',
+        apiKey: 'sk-deepseek',
+      }),
+      systemPrompt: 'sys',
+      messages: [{ role: 'user', content: 'Hi' }],
+    })
+
+    expect(res).toEqual({
+      text: 'Hi from DeepSeek',
+      handoff: false,
+      usage: { promptTokens: 7, completionTokens: 3, totalTokens: 10 },
+    })
+    const [url, opts] = fetchMock.mock.calls[0]
+    expect(url).toBe('https://api.deepseek.com/chat/completions')
+    expect(opts.headers.Authorization).toBe('Bearer sk-deepseek')
+  })
+
+  it('passes responseFormat through to JSON mode', async () => {
+    const fetchMock = vi.fn().mockResolvedValue(
+      okResponse({ choices: [{ message: { content: '{"ok":true}' } }] }),
+    )
+    vi.stubGlobal('fetch', fetchMock)
+
+    await generateReply({
+      config: config({ provider: 'deepseek' }),
+      systemPrompt: 'Return json.',
+      messages: [{ role: 'user', content: 'Hi' }],
+      responseFormat: 'json',
+    })
+
+    expect(JSON.parse(fetchMock.mock.calls[0][1].body).response_format).toEqual({
+      type: 'json_object',
+    })
+  })
+})
+
 describe('generateReply — OpenAI-compatible', () => {
   it('uses the configured endpoint and max_tokens', async () => {
     const fetchMock = vi.fn().mockResolvedValue(
